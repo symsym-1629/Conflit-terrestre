@@ -51,7 +51,20 @@ void App_FSM(void)
 		//-- Init ----------------------------------
 		case ST_INIT :
 			printf("Initialization\r\n");
+			HAL_Init();
 
+				/* Initialisation des périphériques utilisés dans votre programme */
+			BSP_GPIO_enable();
+			BSP_UART_init(UART2_ID,115200);
+
+				/* Indique que les printf sont dirigés vers l'UART2 */
+			BSP_SYS_set_std_usart(UART2_ID, UART2_ID, UART2_ID);
+
+				/* Initialisation du port de la led Verte (carte Nucleo) */
+			BSP_GPIO_pin_config(LED_GREEN_GPIO, LED_GREEN_PIN, GPIO_MODE_OUTPUT_PP,GPIO_NOPULL,GPIO_SPEED_FREQ_HIGH,GPIO_NO_AF);
+
+				/* Hello student */
+			printf("Ca a démarré pour le moment\n");
 			for(u8_index_buffer = 0u; u8_index_buffer < BUFFER_RX_SIZE ; u8_index_buffer++)
 			{
 				au8_buffer_rx[u8_index_buffer] = 0u;
