@@ -49,7 +49,7 @@ static const uint32_t POS_COLORS[4] = {
 };
 
 // cette variable va servir de passerelle entre le remplissage et la conversion.
-static uint32_t matrice_full[2][8][8];
+static uint32_t matrice_full[1][8][8];
 
 
 // Fonctions privées

@@ -15,6 +15,7 @@
 #include "stm32g4_gpio.h"
 #include "stm32g4_uart.h"
 #include "stm32g4_utils.h"
+#include "WS2812/stm32g4_ws2812.h"
 
 #include <stdio.h>
 
