@@ -2,16 +2,21 @@
 #define MATRICE_H_
 
 #include <stdint.h>
-
+#include <stdbool.h>
 
 typedef struct {
-    uint32_t pixels[7][4];
-} Glyph_t;
+	uint8_t height;
+	uint8_t length;
+} Boat_t;
 
+Boat_t soldat = {2,1};
+Boat_t tank = {2,2};
+Boat_t tranchee = {5,1};
 
 /*
  * affiche une matrice vide
  */
+void placer_bateau(Boat_t boat, uint8_t posx, uint8_t posy, bool rotation);
 void matrice_init(void);
 
 /*
@@ -20,7 +25,7 @@ void matrice_init(void);
  * code[] : le code à afficher
  * size : jusqu'à où afficher le code
  */
-void matrice_display(char code[], int nb);
+void matrice_display();
 
 /*
  * affiche une matrice remplie d'une couleur

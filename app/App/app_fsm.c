@@ -1,6 +1,7 @@
 //-- Include -------------------------------------------------
 #include "app_fsm.h"
 #include "config.h"
+#include "matrice.h"
 #include "stm32g4_sys.h"
 #include "WS2812/stm32g4_ws2812.h"
 #include "stm32g4_systick.h"
@@ -70,7 +71,9 @@ void App_FSM(void)
 				au8_buffer_rx[u8_index_buffer] = 0u;
 			}
 			BSP_GPIO_pin_config(LED_GREEN_GPIO, LED_GREEN_PIN, GPIO_MODE_OUTPUT_PP,GPIO_NOPULL,GPIO_SPEED_FREQ_HIGH,GPIO_NO_AF);
-			BSP_WS2812_init();
+			matrice_init();
+			placer_bateau(soldat, 4, 4, 0);
+			matrice_display();
 
 			e_current_state = ST_WAIT;
 			break;
@@ -87,7 +90,6 @@ void App_FSM(void)
 			HAL_Delay(BLINK_DELAY);	/* ... ça fonctionne aussi avec les macros, les variables. C'est votre nouveau meilleur ami */
 			write_LED(false);
 			HAL_Delay(BLINK_DELAY);
-			BSP_WS2812_demo();
 			break;
 
 		//-- Save character received ----------------
