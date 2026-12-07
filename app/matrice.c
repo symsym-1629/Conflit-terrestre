@@ -40,8 +40,8 @@ static void conversion(uint32_t *pixels)
 
 // Fonctions publiques
 void placer_bateau(Boat_t boat, uint8_t posx, uint8_t posy, bool rotation) {
-	for (int i; i<boat.height; i++) {
-		for (int j; j<boat.length; j++) {
+	for (int i = 0; i<boat.height; i++) {
+		for (int j=0; j<boat.length; j++) {
 			if (rotation) {
 				matrice_full[posy+i][posx+j] = B;
 			} else {

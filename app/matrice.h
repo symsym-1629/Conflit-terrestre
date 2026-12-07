@@ -9,10 +9,6 @@ typedef struct {
 	uint8_t length;
 } Boat_t;
 
-Boat_t soldat = {2,1};
-Boat_t tank = {2,2};
-Boat_t tranchee = {5,1};
-
 /*
  * affiche une matrice vide
  */

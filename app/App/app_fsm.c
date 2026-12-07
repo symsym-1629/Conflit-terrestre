@@ -14,6 +14,10 @@
 #define BUFFER_RX_SIZE	10
 #define TICK_PERIOD_MS	1
 #define BLINK_DELAY		100	//ms
+
+static Boat_t soldat = {2,1};
+static Boat_t tank = {2,2};
+static Boat_t tranchee = {5,1};
 //-- Enum ----------------------------------------------------
 typedef enum
 {
@@ -73,6 +77,8 @@ void App_FSM(void)
 			BSP_GPIO_pin_config(LED_GREEN_GPIO, LED_GREEN_PIN, GPIO_MODE_OUTPUT_PP,GPIO_NOPULL,GPIO_SPEED_FREQ_HIGH,GPIO_NO_AF);
 			matrice_init();
 			placer_bateau(soldat, 4, 4, 0);
+			placer_bateau(tank, 7, 7, 0);
+			placer_bateau(tranchee, 2, 7, 0);
 			matrice_display();
 
 			e_current_state = ST_WAIT;
