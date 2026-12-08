@@ -77,8 +77,8 @@ void App_FSM(void)
 			BSP_GPIO_pin_config(LED_GREEN_GPIO, LED_GREEN_PIN, GPIO_MODE_OUTPUT_PP,GPIO_NOPULL,GPIO_SPEED_FREQ_HIGH,GPIO_NO_AF);
 			matrice_init();
 			placer_bateau(soldat, 4, 4, 0);
-			placer_bateau(tank, 7, 7, 0);
-			placer_bateau(tranchee, 2, 7, 0);
+			placer_bateau(tank, 6, 6, 0);
+			placer_bateau(tranchee, 4, 3, 1);
 			matrice_display();
 
 			e_current_state = ST_WAIT;

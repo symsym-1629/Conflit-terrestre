@@ -10,10 +10,11 @@
 #define COLOR_POS_2   0x100800   // vert clair
 #define COLOR_POS_3   0x000A08   // rose
 
-
+// hexa en GRB
 #define _  0   /* pixel éteint */
-#define B  1   /* pixel bleu */
-#define R  2
+#define B  0x00000F   /* pixel bleu */
+#define R  0x000F00	  /* pixel rouge */
+#define J  0x080F00	  /* pixel doré */
 
 // cette variable va servir de passerelle entre le remplissage et la conversion.
 static uint32_t matrice_full[8][8];
@@ -43,9 +44,17 @@ void placer_bateau(Boat_t boat, uint8_t posx, uint8_t posy, bool rotation) {
 	for (int i = 0; i<boat.height; i++) {
 		for (int j=0; j<boat.length; j++) {
 			if (rotation) {
-				matrice_full[posy+i][posx+j] = B;
+				if (matrice_full[posy+i][posx+j] == B) {
+					matrice_full[posy+i][posx+j] = R;
+				} else {
+					matrice_full[posy+i][posx+j] = B;
+				}
 			} else {
-				matrice_full[posy+j][posx+i] = B;
+				if (matrice_full[posy+j][posx+i] == B) {
+					matrice_full[posy+j][posx+i] = R;
+				} else {
+					matrice_full[posy+j][posx+i] = B;
+				}
 			}
 		}
 	}
