@@ -1,3 +1,11 @@
+/*
+ * matrice.c
+ *
+ *  Created on: 8 déc. 2026
+ *      Author: Syméon Soullard
+ */
+
+
 #include "matrice.h"
 #include "WS2812/stm32g4_ws2812.h"
 #include <string.h>
@@ -40,20 +48,20 @@ static void conversion(uint32_t *pixels)
 }
 
 // Fonctions publiques
-void placer_bateau(Boat_t boat, uint8_t posx, uint8_t posy, bool rotation) {
+void placer_bateau(Boat_t boat) {
 	for (int i = 0; i<boat.height; i++) {
 		for (int j=0; j<boat.length; j++) {
-			if (rotation) {
-				if (matrice_full[posy+i][posx+j] == B) {
-					matrice_full[posy+i][posx+j] = R;
+			if (boat.rotation) {
+				if (matrice_full[boat.posy+i][boat.posx+j] == B) {
+					matrice_full[boat.posy+i][boat.posx+j] = R;
 				} else {
-					matrice_full[posy+i][posx+j] = B;
+					matrice_full[boat.posy+i][boat.posx+j] = B;
 				}
 			} else {
-				if (matrice_full[posy+j][posx+i] == B) {
-					matrice_full[posy+j][posx+i] = R;
+				if (matrice_full[boat.posy+j][boat.posx+i] == B) {
+					matrice_full[boat.posy+j][boat.posx+i] = R;
 				} else {
-					matrice_full[posy+j][posx+i] = B;
+					matrice_full[boat.posy+j][boat.posx+i] = B;
 				}
 			}
 		}

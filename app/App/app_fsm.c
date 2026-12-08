@@ -15,9 +15,18 @@
 #define TICK_PERIOD_MS	1
 #define BLINK_DELAY		100	//ms
 
-static Boat_t soldat = {2,1};
-static Boat_t tank = {2,2};
-static Boat_t tranchee = {5,1};
+static Boat_t soldat1 = {2,1,0,0,0};
+static Boat_t soldat2 = {2,1,0,0,0};
+static Boat_t tank1 = {2,2,0,0,0};
+static Boat_t tank2 = {2,2,0,0,0};
+static Boat_t tranchee = {5,1,0,0,0};
+static elements[5] 								= {
+													tranchee,
+													tank1,
+													tank2,
+													soldat1,
+													soldat2
+												  };
 //-- Enum ----------------------------------------------------
 typedef enum
 {
@@ -50,7 +59,7 @@ void App_FSM(void)
 	static uint8_t au8_buffer_rx[BUFFER_RX_SIZE] 	= {0};
 	static uint8_t u8_index_buffer					= 0;
 	uint8_t u8_char_rx 								= 0;
-
+	uint8_t selected_element     					= 0;
 	switch(e_current_state)
 	{
 		//-- Init ----------------------------------
@@ -76,9 +85,9 @@ void App_FSM(void)
 			}
 			BSP_GPIO_pin_config(LED_GREEN_GPIO, LED_GREEN_PIN, GPIO_MODE_OUTPUT_PP,GPIO_NOPULL,GPIO_SPEED_FREQ_HIGH,GPIO_NO_AF);
 			matrice_init();
-			placer_bateau(soldat, 4, 4, 0);
-			placer_bateau(tank, 6, 6, 0);
-			placer_bateau(tranchee, 4, 3, 1);
+			placer_bateau(soldat);
+			placer_bateau(tank);
+			placer_bateau(tranchee);
 			matrice_display();
 
 			e_current_state = ST_WAIT;
@@ -98,6 +107,9 @@ void App_FSM(void)
 			HAL_Delay(BLINK_DELAY);
 			break;
 
+		case ST_POSER :
+
+			break;
 		//-- Save character received ----------------
 		case ST_RX :
 

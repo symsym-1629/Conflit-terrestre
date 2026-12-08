@@ -1,3 +1,10 @@
+/*
+ * matrice.h
+ *
+ *  Created on: 8 déc. 2026
+ *      Author: Syméon Soullard
+ */
+
 #ifndef MATRICE_H_
 #define MATRICE_H_
 
@@ -7,12 +14,15 @@
 typedef struct {
 	uint8_t height;
 	uint8_t length;
+	uint8_t posx;
+	uint8_t posy;
+	bool rotation;
 } Boat_t;
 
 /*
  * affiche une matrice vide
  */
-void placer_bateau(Boat_t boat, uint8_t posx, uint8_t posy, bool rotation);
+void placer_bateau(Boat_t boat);
 void matrice_init(void);
 
 /*
