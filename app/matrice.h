@@ -8,6 +8,13 @@
 #ifndef MATRICE_H_
 #define MATRICE_H_
 
+// hexa en GRB
+#define _  0   /* pixel éteint */
+#define B  0x00000F   /* pixel bleu */
+#define R  0x000F00	  /* pixel rouge */
+#define V  0x0F0000	  /* pixel vert */
+#define J  0x080F00	  /* pixel doré */
+
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -22,7 +29,7 @@ typedef struct {
 /*
  * affiche une matrice vide
  */
-void placer_bateau(Boat_t boat);
+void placer_bateau_dans_matrice(Boat_t boat);
 void matrice_init(void);
 
 /*

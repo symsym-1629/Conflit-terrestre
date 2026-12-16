@@ -2,6 +2,7 @@
 #include "app_fsm.h"
 #include "config.h"
 #include "matrice.h"
+#include "button.h"
 #include "stm32g4_sys.h"
 #include "WS2812/stm32g4_ws2812.h"
 #include "stm32g4_systick.h"
@@ -20,13 +21,14 @@ static Boat_t soldat2 = {2,1,0,0,0};
 static Boat_t tank1 = {2,2,0,0,0};
 static Boat_t tank2 = {2,2,0,0,0};
 static Boat_t tranchee = {5,1,0,0,0};
+static bool collision = false;
 static elements[5] 								= {
 													tranchee,
 													tank1,
 													tank2,
 													soldat1,
 													soldat2
-												  };
+												};
 //-- Enum ----------------------------------------------------
 typedef enum
 {
@@ -85,9 +87,9 @@ void App_FSM(void)
 			}
 			BSP_GPIO_pin_config(LED_GREEN_GPIO, LED_GREEN_PIN, GPIO_MODE_OUTPUT_PP,GPIO_NOPULL,GPIO_SPEED_FREQ_HIGH,GPIO_NO_AF);
 			matrice_init();
-			placer_bateau(soldat);
-			placer_bateau(tank);
-			placer_bateau(tranchee);
+			placer_bateau_dans_matrice(soldat, R);
+			placer_bateau_dans_matrice(tank, V);
+			placer_bateau_dans_matrice(tranchee, J);
 			matrice_display();
 
 			e_current_state = ST_WAIT;
@@ -108,7 +110,42 @@ void App_FSM(void)
 			break;
 
 		case ST_POSER :
-
+			collision = false;
+			for (selected_element = 0; selected_element < 5; selected_element++) {
+				while(BUTTON_center_read() == false && collision == false) {
+					if (BUTTON_left_read()) {
+						if (elements[selected_element].posx > 0) {
+							elements[selected_element].posx--;
+						}
+					}
+					if (BUTTON_right_read()) {
+						if (elements[selected_element].posx < 7) {
+							elements[selected_element].posx++;
+						}
+					}
+					if (BUTTON_up_read()) {
+						if (elements[selected_element].posy > 0) {
+							elements[selected_element].posy--;
+						}
+					}
+					if (BUTTON_down_read()) {
+						if (elements[selected_element].posy < 7) {
+							elements[selected_element].posy++;
+						}
+					}
+					for (int i = 0; i<selected_element; i++) {
+						if (i != selected_element) {
+							placer_bateau_dans_matrice(elements[i], V);
+						} else {
+							collision = placer_bateau_dans_matrice(elements[i], B);
+						}
+						matrice_display();
+					}
+				}
+				placer_bateau_dans_matrice(elements[selected_element], V);
+				matrice_display();
+			}
+			e_current_state = ST_WAIT;
 			break;
 		//-- Save character received ----------------
 		case ST_RX :

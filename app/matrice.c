@@ -18,11 +18,6 @@
 #define COLOR_POS_2   0x100800   // vert clair
 #define COLOR_POS_3   0x000A08   // rose
 
-// hexa en GRB
-#define _  0   /* pixel éteint */
-#define B  0x00000F   /* pixel bleu */
-#define R  0x000F00	  /* pixel rouge */
-#define J  0x080F00	  /* pixel doré */
 
 // cette variable va servir de passerelle entre le remplissage et la conversion.
 static uint32_t matrice_full[8][8];
@@ -48,24 +43,28 @@ static void conversion(uint32_t *pixels)
 }
 
 // Fonctions publiques
-void placer_bateau(Boat_t boat) {
+bool placer_bateau_dans_matrice(Boat_t boat, uint32_t color) {
+    bool collision = false;
 	for (int i = 0; i<boat.height; i++) {
 		for (int j=0; j<boat.length; j++) {
 			if (boat.rotation) {
 				if (matrice_full[boat.posy+i][boat.posx+j] == B) {
 					matrice_full[boat.posy+i][boat.posx+j] = R;
+                    collision = true;
 				} else {
 					matrice_full[boat.posy+i][boat.posx+j] = B;
 				}
 			} else {
 				if (matrice_full[boat.posy+j][boat.posx+i] == B) {
 					matrice_full[boat.posy+j][boat.posx+i] = R;
+                    collision = true;
 				} else {
 					matrice_full[boat.posy+j][boat.posx+i] = B;
 				}
 			}
 		}
 	}
+    return collision;
 }
 
 /*
@@ -105,7 +104,7 @@ void matrice_color(uint32_t color)
                 matrice_full[i][j] = color;
             }
         }
-    uint32_t pixels[128];
+    uint32_t pixels[64];
     conversion(pixels);
     BSP_WS2812_display(pixels, 128);
 }
