@@ -26,19 +26,25 @@ typedef struct {
 	bool rotation;
 } Boat_t;
 
+typedef enum {
+	MATRICE_BATEAUX = 0,
+	MATRICE_ATTAQUE
+} matrice_type_t;
+
 /*
  * affiche une matrice vide
  */
 bool placer_bateau_dans_matrice(Boat_t boat, uint32_t color);
 void matrice_init(void);
 
-/*
- * affiche une matrice pour un code donné
- *
- * code[] : le code à afficher
- * size : jusqu'à où afficher le code
- */
-void matrice_display();
+/* Display either the boat-placement grid or the attack-history grid. */
+void matrice_display(matrice_type_t matrice);
+void matrice_display_selection(uint8_t posx, uint8_t posy);
+
+bool matrice_case_occupee(uint8_t posx, uint8_t posy);
+bool matrice_case_attaquee(uint8_t posx, uint8_t posy);
+bool matrice_enregistrer_attaque(uint8_t posx, uint8_t posy, bool touche);
+uint8_t matrice_compter_touches(void);
 
 /*
  * affiche une matrice remplie d'une couleur
