@@ -48,18 +48,18 @@ bool placer_bateau_dans_matrice(Boat_t boat, uint32_t color) {
 	for (int i = 0; i<boat.height; i++) {
 		for (int j=0; j<boat.length; j++) {
 			if (boat.rotation) {
-				if (matrice_full[boat.posy+i][boat.posx+j] == B) {
+				if (matrice_full[boat.posy+i][boat.posx+j] != 0) {
 					matrice_full[boat.posy+i][boat.posx+j] = R;
                     collision = true;
 				} else {
-					matrice_full[boat.posy+i][boat.posx+j] = B;
+					matrice_full[boat.posy+i][boat.posx+j] = color;
 				}
 			} else {
-				if (matrice_full[boat.posy+j][boat.posx+i] == B) {
+				if (matrice_full[boat.posy+j][boat.posx+i] != 0) {
 					matrice_full[boat.posy+j][boat.posx+i] = R;
                     collision = true;
 				} else {
-					matrice_full[boat.posy+j][boat.posx+i] = B;
+					matrice_full[boat.posy+j][boat.posx+i] = color;
 				}
 			}
 		}

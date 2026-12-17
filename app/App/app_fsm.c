@@ -16,18 +16,18 @@
 #define TICK_PERIOD_MS	1
 #define BLINK_DELAY		100	//ms
 
-static Boat_t soldat1 = {2,1,0,0,0};
-static Boat_t soldat2 = {2,1,0,0,0};
-static Boat_t tank1 = {2,2,0,0,0};
-static Boat_t tank2 = {2,2,0,0,0};
-static Boat_t tranchee = {5,1,0,0,0};
+//static Boat_t soldat1 = {2,1,0,0,0};
+//static Boat_t soldat2 = {2,1,0,0,0};
+//static Boat_t tank1 = {2,2,0,0,0};
+//static Boat_t tank2 = {2,2,0,0,0};
+//static Boat_t tranchee = {5,1,0,0,0};
 static bool collision = false;
-static elements[5] 								= {
-													tranchee,
-													tank1,
-													tank2,
-													soldat1,
-													soldat2
+Boat_t elements[5] 						= {
+													{5,1,0,0,0},
+													{2,2,0,0,0},
+													{2,2,0,0,0},
+													{2,1,0,0,0},
+													{2,1,0,0,0}
 												};
 //-- Enum ----------------------------------------------------
 typedef enum
@@ -85,14 +85,11 @@ void App_FSM(void)
 			{
 				au8_buffer_rx[u8_index_buffer] = 0u;
 			}
-			BSP_GPIO_pin_config(LED_GREEN_GPIO, LED_GREEN_PIN, GPIO_MODE_OUTPUT_PP,GPIO_NOPULL,GPIO_SPEED_FREQ_HIGH,GPIO_NO_AF);
+			BUTTONS_init();
 			matrice_init();
-			placer_bateau_dans_matrice(soldat, R);
-			placer_bateau_dans_matrice(tank, V);
-			placer_bateau_dans_matrice(tranchee, J);
 			matrice_display();
-
-			e_current_state = ST_WAIT;
+			HAL_Delay(BLINK_DELAY);
+			e_current_state = ST_POSER;
 			break;
 
 		//-- Wait for a new character --------------
@@ -112,7 +109,10 @@ void App_FSM(void)
 		case ST_POSER :
 			collision = false;
 			for (selected_element = 0; selected_element < 5; selected_element++) {
-				while(BUTTON_center_read() == false && collision == false) {
+				collision = true;
+				bool next = false;
+				while(!next || collision == true) {
+					next = false;
 					if (BUTTON_left_read()) {
 						if (elements[selected_element].posx > 0) {
 							elements[selected_element].posx--;
@@ -133,17 +133,39 @@ void App_FSM(void)
 							elements[selected_element].posy++;
 						}
 					}
-					for (int i = 0; i<selected_element; i++) {
+					if (BUTTON_center_read()) {
+						next = true;
+						for (int i = 0; i<100; i++) {
+							if (!BUTTON_center_read()) {
+								next = false;
+								break;
+							} else {
+								HAL_Delay(10);
+							}
+						}
+						if (next == false) {
+							if (elements[selected_element].rotation == false) {
+								elements[selected_element].rotation = true;
+							} else {
+								elements[selected_element].rotation = false;
+							}
+						}
+					}
+					matrice_init();
+					for (int i = 0; i<selected_element+1; i++) {
 						if (i != selected_element) {
-							placer_bateau_dans_matrice(elements[i], V);
+							placer_bateau_dans_matrice(elements[i], VE);
 						} else {
 							collision = placer_bateau_dans_matrice(elements[i], B);
 						}
-						matrice_display();
 					}
+					matrice_display();
+					HAL_Delay(200);
 				}
-				placer_bateau_dans_matrice(elements[selected_element], V);
+				matrice_init();
+				placer_bateau_dans_matrice(elements[selected_element], VE);
 				matrice_display();
+				HAL_Delay(1000);
 			}
 			e_current_state = ST_WAIT;
 			break;

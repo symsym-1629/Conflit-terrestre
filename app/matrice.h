@@ -12,7 +12,7 @@
 #define _  0   /* pixel éteint */
 #define B  0x00000F   /* pixel bleu */
 #define R  0x000F00	  /* pixel rouge */
-#define V  0x0F0000	  /* pixel vert */
+#define VE  0x0F0000	  /* pixel vert */
 #define J  0x080F00	  /* pixel doré */
 
 #include <stdint.h>
@@ -29,7 +29,7 @@ typedef struct {
 /*
  * affiche une matrice vide
  */
-void placer_bateau_dans_matrice(Boat_t boat);
+bool placer_bateau_dans_matrice(Boat_t boat, uint32_t color);
 void matrice_init(void);
 
 /*
